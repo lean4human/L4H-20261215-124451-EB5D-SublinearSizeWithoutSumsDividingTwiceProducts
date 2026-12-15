@@ -1,0 +1,37 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "对角线 a=b 在互异前件处排除。若检查对角线，每个正整数 a 都会因 2a∣2a² 而被排除。空集和单点集满足互异元素对条件。",
+      "clause": "distinct-pair-admissibility",
+      "conclusion": "每个互异元素对都满足 a+b∤2ab。冻结英语的 `twice` 题名和两种语言定义里的 `2ab` 与 Lean 的 `2 * a * b` 一致。",
+      "definitions": "合格集合是正整数闭区间一至 N 的子集。`A ⊆ Finset.Icc 1 N` 保留两个端点，并把集合限制为有限的正整数；`¬ (a + b ∣ 2 * a * b)` 表示不存在自然数倍数使两倍乘积等于该倍数与两数和的乘积。",
+      "dependencies": "闭区间与整除关系直接出现在 `import Mathlib` 的固定 `Target.lean`，并由 `Finset.Icc` 与自然数上的 `∣` 表达。Sawin 定理 1 第 1 项使用相同的互异元素对条件。",
+      "hypotheses": "给定自然数 N 和有限集 A，冻结稿中的区间包含、两数都在 A 中以及 a≠b，分别对应固定 Lean 的区间前件、两个成员绑定以及不等式前件。",
+      "nonvacuity": "当 N≥2 时，{1,2} 确有一对需检查的互异元素，且 3∤4。包含 {3,15} 的集合则违反条件，因为 18∣90。",
+      "quantifiers": "原刊与双语冻结稿都对给定 A 中任意两个互异元素施加条件。Lean 的 `∀ a ∈ A, ∀ b ∈ A, a ≠ b →` 对所有有序对逐一施加此条件，因表达式关于 a、b 对称，等价于检查每个互异元素对。",
+      "scope_and_credit": "互异和系数二来自 Erdős 与 Graham 原刊第 37 页的第二问。Sawin 定理 1 先以带重数素因子计数 Ω 选取元素，再由 Ω 值的可比性证明所得集合满足这里全部互异元素对的条件。[原刊第 37 页](https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=33) · [Sawin 定理 1](https://arxiv.org/html/2607.15419v1#Thmthm1)",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "冻结稿要求阈值为正，Lean 允许阈值零。任何 Lean 阈值都可提高到 max(N₀,1)，而 N=0 时区间为空且 0≤ε·0，故该边界与双语题面等价。",
+      "clause": "uniform-sublinear-cardinality-bound",
+      "conclusion": "固定 Lean 要求 `(A.card : ℝ) ≤ ε * (N : ℝ)`。对每个 ε>0 最终都有此非严格上界，正是原刊小 o 问句的内容，因为把 ε 换成其一半也能得到通常的严格小 o 估计。",
+      "definitions": "设 M(N) 是区间一至 N 中合格子集的最大基数。有限区间以及合格空集保证最大值存在，因此原页的统一小 o 问法等价于 M(N)/N 在正整数 N 趋于无穷时趋于零。",
+      "dependencies": "基数由 Mathlib 的 `Finset.card` 给出，比较在实数内进行。书面否证同时用到 Sawin 定理 1 第 1 项的合格性和第 2 项的最终线性下界。",
+      "hypotheses": "ε 必须为正，N 必须达到所选阈值，A 须满足区间包含及互异元素对的系数二不整除条件。固定 Lean 把这些条件全部置于基数不等式的前件。",
+      "nonvacuity": "Sawin 定理 1 给出对每个充分大的正整数 N 都适用的同一个 c>0，使 |A_N|>cN。令 ε=c/2，并在两个阈值之后取正整数 N，得到符合全部前件且违反上界的 A_N。",
+      "quantifiers": "冻结的两种语言与 Lean 都先任取正实数 ε，再取一个自然数阈值 N₀，继而要求该阈值适用于每个 N≥N₀ 和每个合格的 A。Lean 的 `∀ A` 位于阈值和区间界的量词之后。",
+      "scope_and_credit": "全称次线性上界是 Erdős 与 Graham 的原问方向。Sawin 的 arXiv:2607.15419v1 定理 1 覆盖所有充分大的区间界，因而完整否证这一问。[原刊第 37 页](https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=33) · [Sawin 定理 1](https://arxiv.org/html/2607.15419v1#Thmthm1)",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "238f1efcaec4480eb3d309b28a92f1c8907694213c42f49aba7cefac6aa48a46",
+  "repository": "lean4human/L4H-20261215-124451-EB5D-SublinearSizeWithoutSumsDividingTwiceProducts",
+  "reviewer_operation": "site-review-fbKD5WQI0tN2RvpHEcbOHX0_3FhD_8qSSj7U3gOuxbo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "原刊第 37 页第二问写明 x≠y、x+y∤2xy，并问合格集合是否必有 |X|=o(n)。冻结稿的中英文与固定 Lean 都保留区间、互异元素对、系数二和统一小 o 的完整量词。最大合格基数 M(N) 存在，其与 N 的比趋于零等价于对每个 ε>0 最终有每个合格 A 的基数至多 εN。Sawin 定理 1 对每个正整数 N 定义 A_N，要求其中每个 a 对区间内所有与 a 不同且 Ω(b)≤Ω(a) 的 b 均满足 a+b∤2ab，其中 Ω 按重数计素因子。定理第 1 项由 Ω 值可比较得出 A_N 中所有互异对都合格，包含 Ω 值相等的情形。第 2 项给出一个固定的 c>0，使每个充分大的 N 都有 |A_N|>cN。定理证明结尾用引理 3 约束被筛掉的元素，引理 7 给出筛掉的比例小于一半，引理 4 给出筛前集合大小的线性下界。取 ε=c/2，再取正整数 N 同时超过两个阈值，便得到 |A_N|>cN>εN，从而否定完整的全称命题。[原刊第 37 页](https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=33) · [Sawin 定理 1](https://arxiv.org/html/2607.15419v1#Thmthm1) · [证明结尾](https://arxiv.org/pdf/2607.15419v1#page=9)",
+  "source_digest": "6ba11fea16bfd5f91181f88c9d21ae13f8f65c43e149b7eec9eaf2e3ba5c1d8c",
+  "target_id": "proposition"
+}

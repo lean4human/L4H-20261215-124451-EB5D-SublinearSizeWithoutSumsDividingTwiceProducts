@@ -1,0 +1,82 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a positive integer $N$, a set $A\\subseteq\\{1,\\ldots,N\\}$ is admissible if every pair of distinct elements $a,b\\in A$ satisfies $a+b\\nmid 2ab$.",
+      "id": "distinct-pair-admissibility",
+      "lean_fragment": "A ⊆ Finset.Icc 1 N →\n      (∀ a ∈ A, ∀ b ∈ A, a ≠ b → ¬ (a + b ∣ 2 * a * b))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every real $\\varepsilon>0$, does there exist a positive integer $N_0$ such that for every integer $N\\ge N_0$ and every admissible set $A$, we have $|A|\\le \\varepsilon N$?",
+      "id": "uniform-sublinear-cardinality-bound",
+      "lean_fragment": "∀ ε : ℝ, 0 < ε →\n  ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N →\n    ∀ A : Finset ℕ,\n      A ⊆ Finset.Icc 1 N →\n      (∀ a ∈ A, ∀ b ∈ A, a ≠ b → ¬ (a + b ∣ 2 * a * b)) →\n      (A.card : ℝ) ≤ ε * (N : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0b1c855830bf3fbba5df5356d7e734e22ed5a588",
+  "reading": {
+    "en": {
+      "contribution": "The Lean formulation spells out the condition on distinct pairs and makes the size bound uniform over every admissible subset of each sufficiently large interval.",
+      "credit": "Paul Erdős and Ronald L. Graham posed the question in their monograph on combinatorial number theory. Will Sawin answered it in the negative by constructing admissible sets of uniformly positive density for every sufficiently large interval bound.",
+      "motivation": "The divisibility condition asks whether reciprocal averages can be kept away from unit fractions while retaining a positive proportion of the available denominators.",
+      "statement": "For every real $\\varepsilon>0$, does there exist a positive integer $N_0$ such that for every integer $N\\ge N_0$ and every admissible set $A$, we have $|A|\\le \\varepsilon N$?",
+      "title": "Must sets whose distinct pairs have sums that do not divide twice their products have sublinear size?"
+    },
+    "zh": {
+      "contribution": "Lean 把互异元素对须满足的整除条件写入命题，并用同一个阈值约束各个充分大区间内所有合格子集的大小。",
+      "credit": "保罗·埃尔德什和罗纳德·格雷厄姆在组合数论专著中提出此问。威尔·索温构造了在每个充分大的区间内都占固定正比例的合格集合，给出了否定答案。",
+      "motivation": "这个问题来自单位分数。它问，在任意两个不同分母所对应的单位分数的平均值都不是单位分数时，能否保留固定正比例的分母。",
+      "statement": "对每个实数 $\\varepsilon>0$，是否都存在正整数 $N_0$，使得对每个整数 $N\\ge N_0$ 和每个满足条件的集合 $A$，都有 $|A|\\le \\varepsilon N$？",
+      "title": "互异元素之和不整除两倍乘积的集合是否必为次线性大小？"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-124451-EB5D-SublinearSizeWithoutSumsDividingTwiceProducts",
+  "review_scope": {
+    "boundary_cases": "当 N=0 时，Lean 的 `Finset.Icc 1 0` 为空，唯一合格集合的基数上界是零。将阈值提高到至少一即可对应原文的正整数范围。互异条件使空集和单点集的元素对检查自动成立。",
+    "correspondence": {
+      "conclusion": "每个正实数 ε 都应有一个阈值 N₀，使每个 N≥N₀ 的所有合格 A 均满足 |A|≤εN。固定 Lean 在量化 N 和 A 前选取 N₀。",
+      "correspondence": "最大合格基数 M(N) 存在，因为候选子集有限且空集合格。冻结题面和 Lean 都断言对每个 ε>0 最终有 M(N)≤εN，等价于原问的 M(N)=o(N)。",
+      "definitions": "冻结稿的两种语言都把合格集合定义为一至 N 中满足互异元素对之和不整除其两倍乘积的子集。固定 Lean 用 `Finset ℕ`、`Finset.Icc 1 N` 和自然数整除实现该定义。",
+      "hypotheses": "集合 A 必须包含于闭区间一至 N，且对 A 中每对不同的 a、b 都有 a+b∤2ab。冻结稿的假设段与 Lean 的两个蕴含前件逐项对应。",
+      "reviewer": "site-review-fbKD5WQI0tN2RvpHEcbOHX0_3FhD_8qSSj7U3gOuxbo",
+      "scope": "本次来源审核限于 E327 第二问的双语冻结稿、固定 Lean 和 Sawin 对该问的书面否证。审核对应同一次冻结提交的两个文件。",
+      "source_statement": "Erdős 与 Graham 在刊本第 37 页询问，若 X 是一至 n 的整数子集，而且每对互异的 x、y∈X 都满足 x+y∤2xy，是否必有 |X|=o(n)。原问承接同段开头的区间范围。"
+    },
+    "dependencies": "固定文件导入 Mathlib，使用其有限集、闭区间、自然数整除和实数强制转换。`wishpool_target_prop` 的声明体完整写出命题。Sawin 的论文提供该命题的书面否证。",
+    "domains": "区间界与集合元素用自然数表示，区间截去零且含两个端点。除法关系在自然数上判断，基数和界转换成实数后比较 εN。",
+    "nonvacuity": "每个 N≥2 都允许含两个元素的集合 {1,2}，因为 3 不整除 4。Sawin 定理 1 更给出对每个充分大的 N 都存在且基数超过 cN 的合格集合，其中 c 是固定正实数。",
+    "preparer": "site-publication-0b1c855830bf3fbba5df5356d7e734e22ed5a588",
+    "reviewer": "site-review-fbKD5WQI0tN2RvpHEcbOHX0_3FhD_8qSSj7U3gOuxbo",
+    "source_sha256": "6ba11fea16bfd5f91181f88c9d21ae13f8f65c43e149b7eec9eaf2e3ba5c1d8c",
+    "target_digest": "22e9077070a359ad9b71fd4dc35fbf8a2dbc0237db575020ac8f73162896ef85"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "Ronald L. Graham"
+    ],
+    "locator": "Chapter 4, Unit Fractions, printed p. 37, PDF p. 33. Question asking whether the size must be sublinear under the condition with twice the product.",
+    "path": "README.md",
+    "prior_credit": "Will Sawin’s Theorem 1 disproves the sublinear-size claim by constructing admissible sets with a uniform positive density for every sufficiently large interval bound.",
+    "revision": "0b1c855830bf3fbba5df5356d7e734e22ed5a588",
+    "sha256": "6ba11fea16bfd5f91181f88c9d21ae13f8f65c43e149b7eec9eaf2e3ba5c1d8c"
+  },
+  "source_digest": "6ba11fea16bfd5f91181f88c9d21ae13f8f65c43e149b7eec9eaf2e3ba5c1d8c",
+  "sources": {
+    "README.md": {
+      "sha256": "6ba11fea16bfd5f91181f88c9d21ae13f8f65c43e149b7eec9eaf2e3ba5c1d8c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ ε : ℝ, 0 < ε →\n  ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N →\n    ∀ A : Finset ℕ,\n      A ⊆ Finset.Icc 1 N →\n      (∀ a ∈ A, ∀ b ∈ A, a ≠ b → ¬ (a + b ∣ 2 * a * b)) →\n      (A.card : ℝ) ≤ ε * (N : ℝ)\n)\n",
+    "state": "preparing",
+    "target_digest": "22e9077070a359ad9b71fd4dc35fbf8a2dbc0237db575020ac8f73162896ef85"
+  },
+  "target_id": "proposition"
+}

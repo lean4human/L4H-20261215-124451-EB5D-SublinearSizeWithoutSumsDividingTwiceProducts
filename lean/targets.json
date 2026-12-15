@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "22e9077070a359ad9b71fd4dc35fbf8a2dbc0237db575020ac8f73162896ef85",
-      "source": {
-        "revision": "0b1c855830bf3fbba5df5356d7e734e22ed5a588",
-        "path": "README.md",
-        "sha256": "6ba11fea16bfd5f91181f88c9d21ae13f8f65c43e149b7eec9eaf2e3ba5c1d8c",
-        "authors": [
-          "Paul Erdős",
-          "Ronald L. Graham"
-        ],
-        "locator": "Chapter 4, Unit Fractions, printed p. 37, PDF p. 33. Question asking whether the size must be sublinear under the condition with twice the product.",
-        "prior_credit": "Will Sawin’s Theorem 1 disproves the sublinear-size claim by constructing admissible sets with a uniform positive density for every sufficiently large interval bound."
-      },
       "reading": {
         "en": {
           "statement": "For every real $\\varepsilon>0$, does there exist a positive integer $N_0$ such that for every integer $N\\ge N_0$ and every admissible set $A$, we have $|A|\\le \\varepsilon N$?",
@@ -36,7 +23,44 @@
           "title": "互异元素之和不整除两倍乘积的集合是否必为次线性大小？",
           "value": "形式化要求次线性上界对所有满足条件的子集统一成立，并固定否证所需满足的互异元素对条件。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "当 N=0 时，Lean 的 `Finset.Icc 1 0` 为空，唯一合格集合的基数上界是零。将阈值提高到至少一即可对应原文的正整数范围。互异条件使空集和单点集的元素对检查自动成立。",
+        "correspondence": {
+          "conclusion": "每个正实数 ε 都应有一个阈值 N₀，使每个 N≥N₀ 的所有合格 A 均满足 |A|≤εN。固定 Lean 在量化 N 和 A 前选取 N₀。",
+          "correspondence": "最大合格基数 M(N) 存在，因为候选子集有限且空集合格。冻结题面和 Lean 都断言对每个 ε>0 最终有 M(N)≤εN，等价于原问的 M(N)=o(N)。",
+          "definitions": "冻结稿的两种语言都把合格集合定义为一至 N 中满足互异元素对之和不整除其两倍乘积的子集。固定 Lean 用 `Finset ℕ`、`Finset.Icc 1 N` 和自然数整除实现该定义。",
+          "hypotheses": "集合 A 必须包含于闭区间一至 N，且对 A 中每对不同的 a、b 都有 a+b∤2ab。冻结稿的假设段与 Lean 的两个蕴含前件逐项对应。",
+          "reviewer": "site-review-fbKD5WQI0tN2RvpHEcbOHX0_3FhD_8qSSj7U3gOuxbo",
+          "scope": "本次来源审核限于 E327 第二问的双语冻结稿、固定 Lean 和 Sawin 对该问的书面否证。审核对应同一次冻结提交的两个文件。",
+          "source_statement": "Erdős 与 Graham 在刊本第 37 页询问，若 X 是一至 n 的整数子集，而且每对互异的 x、y∈X 都满足 x+y∤2xy，是否必有 |X|=o(n)。原问承接同段开头的区间范围。"
+        },
+        "dependencies": "固定文件导入 Mathlib，使用其有限集、闭区间、自然数整除和实数强制转换。`wishpool_target_prop` 的声明体完整写出命题。Sawin 的论文提供该命题的书面否证。",
+        "domains": "区间界与集合元素用自然数表示，区间截去零且含两个端点。除法关系在自然数上判断，基数和界转换成实数后比较 εN。",
+        "evidence": {
+          "audit_sha256": "1f008f1ceed0860eab21df61b57cddd30ea77d6a791401e4c56223dda45c7c3d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "238f1efcaec4480eb3d309b28a92f1c8907694213c42f49aba7cefac6aa48a46"
+        },
+        "nonvacuity": "每个 N≥2 都允许含两个元素的集合 {1,2}，因为 3 不整除 4。Sawin 定理 1 更给出对每个充分大的 N 都存在且基数超过 cN 的合格集合，其中 c 是固定正实数。",
+        "preparer": "site-publication-0b1c855830bf3fbba5df5356d7e734e22ed5a588",
+        "reviewer": "site-review-fbKD5WQI0tN2RvpHEcbOHX0_3FhD_8qSSj7U3gOuxbo",
+        "source_sha256": "6ba11fea16bfd5f91181f88c9d21ae13f8f65c43e149b7eec9eaf2e3ba5c1d8c",
+        "target_digest": "22e9077070a359ad9b71fd4dc35fbf8a2dbc0237db575020ac8f73162896ef85"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "Ronald L. Graham"
+        ],
+        "locator": "Chapter 4, Unit Fractions, printed p. 37, PDF p. 33. Question asking whether the size must be sublinear under the condition with twice the product.",
+        "path": "README.md",
+        "prior_credit": "Will Sawin’s Theorem 1 disproves the sublinear-size claim by constructing admissible sets with a uniform positive density for every sufficiently large interval bound.",
+        "revision": "0b1c855830bf3fbba5df5356d7e734e22ed5a588",
+        "sha256": "6ba11fea16bfd5f91181f88c9d21ae13f8f65c43e149b7eec9eaf2e3ba5c1d8c"
+      },
+      "state": "ready",
+      "target_digest": "22e9077070a359ad9b71fd4dc35fbf8a2dbc0237db575020ac8f73162896ef85"
     }
   }
 }
